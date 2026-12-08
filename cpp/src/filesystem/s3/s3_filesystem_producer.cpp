@@ -168,6 +168,7 @@ arrow::Result<S3Options> S3FileSystemProducer::CreateS3Options() {
   // 2. self-signed certificate, verifySSL=false
   // 3. CA-signed certificate, verifySSL=true
   options.scheme = config_.use_ssl ? "https" : "http";
+  options.tls_min_version = config_.use_ssl ? config_.tls_min_version : "";
 
   if (config_.use_ssl && !config_.ssl_ca_cert.empty()) {
     arrow::fs::FileSystemGlobalOptions fs_global_options;
